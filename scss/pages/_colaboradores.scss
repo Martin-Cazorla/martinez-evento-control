@@ -1,0 +1,95 @@
+@use '../variables' as vars;
+
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    .modal-content {
+        background: white;
+        padding: 25px;
+        border-radius: vars.$border-radius;
+        box-shadow: vars.$shadow;
+
+        h3 { margin-bottom: 15px; color: vars.$color-primary; border-bottom: 2px solid vars.$color-bg; padding-bottom: 10px; }
+        h4 { margin-top: 10px; font-size: 0.9rem; color: vars.$color-secondary; }
+
+        .input-group {
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            label { font-size: 0.75rem; font-weight: bold; margin-bottom: 3px; color: #666; }
+            input, select {
+                padding: 8px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-size: 0.85rem;
+                &:focus { border-color: vars.$color-secondary; outline: none; }
+            }
+        }
+    }
+}
+
+// Estructura de Horarios en Modal
+.schedule-column {
+    background: #fdfdfd;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+
+    h5 {
+        margin-bottom: 10px;
+        text-align: center;
+        color: vars.$color-primary;
+        font-size: 0.8rem;
+        background: #f0f0f0;
+        padding: 5px;
+        border-radius: 4px;
+    }
+
+    .day-input {
+        display: flex;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 0.7rem;
+
+        span {
+            width: 25px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            flex: 1;
+            padding: 3px 5px;
+            font-size: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            text-align: center;
+            background: white;
+            
+            &:focus { border-color: vars.$color-accent; background: #f0fff4; }
+        }
+    }
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.status-pill {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    &.active { background: #e3fcef; color: vars.$color-accent; }
+    &.inactive { background: #fee2e2; color: vars.$color-danger; }
+}

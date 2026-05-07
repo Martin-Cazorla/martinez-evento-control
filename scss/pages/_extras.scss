@@ -1,0 +1,94 @@
+@use '../variables' as vars;
+
+.table-responsive {
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: vars.$shadow;
+}
+
+.extras-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+
+    th, td {
+        border: 1px solid #eee;
+        text-align: center;
+        padding: 8px 4px;
+    }
+
+    th {
+        background: vars.$color-primary;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        font-weight: 600;
+    }
+
+    // Columna de nombre fija a la izquierda
+    .sticky-col {
+        position: sticky;
+        left: 0;
+        background: white;
+        z-index: 5;
+        border-right: 2px solid #ddd;
+        min-width: 150px;
+        text-align: left;
+        padding-left: 10px;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    }
+
+    .day-cell {
+        min-width: 70px;
+        background: vars.$color-secondary;
+    }
+
+    .extra-input {
+        width: 55px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        text-align: center;
+        padding: 6px 0;
+        font-family: inherit;
+        transition: all 0.2s;
+
+        &:focus {
+            border-color: vars.$color-accent;
+            background: #f0fff4;
+            outline: none;
+            transform: scale(1.05);
+        }
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    }
+
+    .total-colab {
+        font-weight: bold;
+        background: #f8f9fa;
+        color: vars.$color-primary;
+        min-width: 60px;
+        border-left: 2px solid #ddd;
+    }
+
+    tbody tr:hover {
+        background-color: #fcfcfc;
+        .sticky-col { background-color: #fcfcfc; }
+    }
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    label {
+        font-size: 0.75rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: vars.$color-primary;
+    }
+}

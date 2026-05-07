@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Gestión - Dashboard</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">MARTINEZ <span>LOGISTICS</span></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="pages/pedidos.html">Pedidos</a></li>
+                <li><a href="pages/colaboradores.html">Colaboradores</a></li>
+                <li><a href="pages/extras.html">Horas Extras</a></li>
+                <li><a href="pages/eventuales.html">Eventuales</a></li>
+                <li><a href="pages/historial.html">Historial</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="section-header">
+            <div class="header-content">
+                <h2>Dashboard de Gestión Logística</h2>
+                <p>Análisis de eficiencia: Pedidos vs. Horas Hombre</p>
+            </div>
+            <div class="filter-group">
+                <label for="dash-week-filter">Semana del (Lunes):</label>
+                <input type="date" id="dash-week-filter" class="input-event">
+            </div>
+        </section>
+
+        <!-- Indicadores Rápidos (KPIs) -->
+        <div class="kpi-container" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px;">
+            <div class="card kpi">
+                <h4>Total Pedidos</h4>
+                <span id="kpi-pedidos">0</span>
+            </div>
+            <div class="card kpi">
+                <h4>Total Horas Extras</h4>
+                <span id="kpi-horas">0 hs</span>
+            </div>
+            <div class="card kpi">
+                <h4>Eficiencia (P/H)</h4>
+                <span id="kpi-eficiencia">0.0</span>
+            </div>
+            <div class="card kpi">
+                <h4>Costo Est. Extras</h4>
+                <span id="kpi-costo">$ 0.00</span>
+            </div>
+        </div>
+
+        <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- Comparativa de Pedidos -->
+            <div class="card">
+                <h3>Pedidos: Estimados vs. Reales</h3>
+                <canvas id="ordersComparisonChart"></canvas>
+            </div>
+
+            <!-- Comparativa de Horas -->
+            <div class="card">
+                <h3>Horas: Autorizadas vs. Realizadas</h3>
+                <canvas id="hoursComparisonChart"></canvas>
+            </div>
+
+            <!-- Distribución por Sector -->
+            <div class="card">
+                <h3>Distribución de Horas por Sector</h3>
+                <canvas id="sectorPieChart"></canvas>
+            </div>
+
+            <!-- Eficiencia Diaria -->
+            <div class="card">
+                <h3>Curva de Productividad Semanal</h3>
+                <canvas id="productivityLineChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+@use '../variables' as vars;
+
+// Estructura del Header
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: vars.$padding-base;
+
+    .header-content {
+        h2 { color: vars.$color-primary; margin-bottom: 5px; }
+        p { font-size: 0.9rem; color: #666; }
+    }
+}
+
+// Estructura del Modal y Formulario
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    .modal-content {
+        background: vars.$color-white;
+        padding: 30px;
+        border-radius: vars.$border-radius;
+        width: 550px;
+        box-shadow: vars.$shadow;
+
+        h3 { 
+            margin-bottom: 20px; 
+            color: vars.$color-primary; 
+            border-bottom: 2px solid vars.$color-secondary;
+            padding-bottom: 10px;
+        }
+    }
+}
+
+// Grillas de Formulario
+.grid-form-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; }
+.grid-form-1-1 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.input-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+
+    label {
+        font-size: 0.85rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: vars.$color-primary;
+    }
+
+    input, select, textarea {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: vars.$font-main;
+        font-size: 0.9rem;
+
+        &:focus {
+            border-color: vars.$color-secondary !important;
+            outline: none;
+            box-shadow: 0 0 5px rgba(10, 138, 124, 0.2);
+        }
+    }
+
+    textarea { resize: none; }
+}
+
+// Selector de Estrellas (Adiós al amarillo y azul)
+.select-rating {
+    color: vars.$color-accent !important; // Verde brillante para las estrellas
+    font-weight: bold;
+
+    option {
+        color: vars.$color-text;
+        background: vars.$color-white;
+    }
+}
+
+// Botones y Acciones
+.modal-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-primary {
+    background-color: vars.$color-secondary;
+    color: vars.$color-white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    &:hover { background-color: vars.$color-primary; }
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: vars.$color-white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    &:hover { background-color: #5a6268; }
+}
+
+// Estilos de la Tabla (Verde Esmeralda para estrellas en listado)
+#eventuales-body {
+    .star-cell {
+        color: vars.$color-accent;
+        font-size: 1.2rem;
+    }
+
+    .status-pill.active {
+        background: #e8f8f5;
+        color: vars.$color-secondary;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+}

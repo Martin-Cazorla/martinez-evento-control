@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Eventos - Martinez Logistics</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">MARTINEZ <span>LOGISTICS</span></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Dashboard</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="colaboradores.html">Colaboradores</a></li>
+                <li><a href="extras.html">Horas Extras</a></li>
+                <li><a href="eventuales.html">Eventuales</a></li>
+                <li><a href="historial.html">Historial</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="section-header">
+            <h2>Historial de Eventos Guardados</h2>
+        </section>
+
+        <div class="table-responsive">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Fecha Inicio</th>
+                        <th>Evento / Campaña</th>
+                        <th>Resumen Pedidos</th> 
+                        <th>Costo Extras</th>    
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="historial-body">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script type="module" src="../js/historial.js"></script>
+</body>
+</html>

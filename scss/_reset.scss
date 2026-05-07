@@ -1,0 +1,23 @@
+@use 'variables' as vars;
+
+// Reset y Estilos Globales
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: vars.$font-main;
+    background-color: vars.$color-bg;
+    color: vars.$color-text;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+// Clase de utilidad para el layout
+.container {
+    padding: vars.$padding-base;
+    flex: 1;
+}

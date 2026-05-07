@@ -1,0 +1,132 @@
+@use '../variables' as vars;
+
+// Contenedor de filtros y fechas
+.event-controller {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: vars.$shadow;
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        label { 
+            font-size: 0.8rem; 
+            margin-bottom: 5px; 
+            color: vars.$color-primary; 
+            font-weight: bold; 
+        }
+    }
+}
+
+// Botones Generales
+.btn-secondary {
+    padding: 10px;
+    background: vars.$color-primary;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: filter 0.3s;
+    &:hover { filter: brightness(1.2); }
+}
+
+.btn-danger {
+    padding: 8px 12px;
+    background: #dc3545; 
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 5px;
+    transition: filter 0.3s;
+    &:hover { filter: brightness(1.2); }
+}
+
+// Tabla Responsiva y Estructura
+.table-responsive {
+    overflow-x: auto;
+    background: vars.$color-white;
+    border-radius: vars.$border-radius;
+    box-shadow: vars.$shadow;
+    margin-bottom: 20px;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px; 
+    
+    th {
+        background-color: vars.$color-primary;
+        color: white;
+        padding: 12px 10px;
+        border: 1px solid rgba(255,255,255,0.1);
+        white-space: nowrap;
+        font-size: 0.9rem;
+    }
+
+    td {
+        padding: 12px 10px;
+        border: 1px solid #eee;
+        vertical-align: middle; // Alineación centrada para el resumen
+
+        // Estilos para el texto de resumen en Historial
+        strong {
+            color: vars.$color-primary;
+        }
+
+        small {
+            color: #666;
+            display: block;
+            margin-top: 2px;
+            font-size: 0.75rem;
+        }
+    }
+
+    .diff-row { background-color: #f8f9fa; }
+    
+    // Celdas de Diferencia en Pedidos
+    .diff-cell {
+        font-weight: bold;
+        text-align: center;
+        &.pos { color: vars.$color-accent; }
+        &.neg { color: vars.$color-danger; }
+    }
+
+    // Inputs dentro de la tabla
+    input.input-table {
+        width: 75px;
+        text-align: center;
+        border: 1px solid #ddd;
+        padding: 6px;
+        border-radius: 4px;
+        &:focus { border-color: vars.$color-secondary; outline: none; }
+    }
+
+    .row-label { font-weight: bold; background: #eee; }
+    .type-label { font-style: italic; color: #555; }
+}
+
+// Contenedores de acciones (Historial)
+.actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 10px;
+    justify-content: center; // Centra los botones en la celda
+}
+
+// Estilo específico para las horas extras en el historial
+.extra-hours-summary {
+    color: #e74c3c; 
+    font-weight: bold;
+    font-size: 1rem;
+}   

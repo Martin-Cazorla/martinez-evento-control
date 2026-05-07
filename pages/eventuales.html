@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Eventuales - Martinez Logistics</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">MARTINEZ <span>LOGISTICS</span></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Dashboard</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="colaboradores.html">Colaboradores</a></li>
+                <li><a href="extras.html">Horas Extras</a></li>
+                <li><a href="eventuales.html">Eventuales</a></li>
+                <li><a href="historial.html">Historial</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="section-header">
+            <div class="header-content">
+                <h2>Personal Eventual</h2>
+                <p>Registro y calificación de personal de agencia.</p>
+            </div>
+            <button id="open-modal-eventual" class="btn-primary">+ Nuevo Eventual</button>
+        </section>
+
+        <div class="table-responsive">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>DNI / CUIL</th>
+                        <th>Nombre Completo</th>
+                        <th>Ingreso</th>
+                        <th>Calificación</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="eventuales-body">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="eventual-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Ficha de Personal Eventual</h3>
+            <form id="eventual-form">
+                <input type="hidden" id="eventual-id">
+                
+                <div class="grid-form-2-1">
+                    <div class="input-group">
+                        <label for="nombreCompleto">Nombre Completo</label>
+                        <input type="text" id="nombreCompleto" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="fechaIngreso">Fecha de Ingreso</label>
+                        <input type="date" id="fechaIngreso" required>
+                    </div>
+                </div>
+
+                <div class="grid-form-1-1">
+                    <div class="input-group">
+                        <label for="dni">DNI</label>
+                        <input type="number" id="dni" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="cuil">CUIL</label>
+                        <input type="text" id="cuil" required placeholder="00-00000000-0">
+                    </div>
+                </div>
+
+                <div class="grid-form-1-1">
+                    <div class="input-group">
+                        <label for="celular">Celular</label>
+                        <input type="tel" id="celular">
+                    </div>
+                    <div class="input-group">
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" id="correo">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="calificacion">Calificación de Desempeño</label>
+                    <select id="calificacion" class="select-rating">
+                        <option value="5">★★★★★ (Excelente / Efectivizar)</option>
+                        <option value="4">★★★★☆ (Muy Bueno)</option>
+                        <option value="3" selected>★★★☆☆ (Regular / Cumple)</option>
+                        <option value="2">★★☆☆☆ (Bajo desempeño)</option>
+                        <option value="1">★☆☆☆☆ (No volver a llamar)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" rows="3"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="close-modal-eventual" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Eventual</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/eventuales.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Colaboradores - Martinez Logistics</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">MARTINEZ <span>LOGISTICS</span></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Dashboard</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="colaboradores.html">Colaboradores</a></li>
+                <li><a href="extras.html">Horas Extras</a></li>
+                <li><a href="eventuales.html">Eventuales</a></li>
+                <li><a href="historial.html">Historial</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+                <h2>Panel de Colaboradores</h2>
+                <p>Gestión integral de legajos y esquemas horarios.</p>
+            </div>
+            <button id="open-modal" class="btn-primary">+ Nuevo Colaborador</button>
+        </section>
+
+        <div class="tab-container" style="margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+            <button id="btn-ver-activos" class="btn-secondary">Colaboradores Activos</button>
+            <button id="btn-ver-archivados" class="btn-secondary">Archivados (Inactivos)</button>
+        </div>
+
+        <div class="filters" style="margin-bottom: 20px; display: flex; gap: 10px;">
+            <button class="btn-secondary filter-btn" data-puesto="todos">Todos</button>
+            <button class="btn-secondary filter-btn" data-puesto="picking">Picking</button>
+            <button class="btn-secondary filter-btn" data-puesto="mostrador">Mostrador</button>
+            <button class="btn-secondary filter-btn" data-puesto="logística">Logística</button>
+            <button class="btn-secondary filter-btn" data-puesto="gestión">Gestión</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Legajo</th>
+                        <th>Apellido y Nombre</th>
+                        <th>Puesto</th>
+                        <th>Ingreso / Baja</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="colaboradores-body">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="colab-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="width: 650px; max-height: 90vh; overflow-y: auto;">
+            <h3 id="modal-title">Ficha del Colaborador</h3>
+            <form id="colab-form">
+                <input type="hidden" id="colab-id">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                    <div class="input-group">
+                        <label>Legajo</label>
+                        <input type="text" id="legajo" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Fecha de Ingreso</label>
+                        <input type="date" id="fechaIngreso" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Base Horaria</label>
+                        <select id="baseHoraria">
+                            <option value="120">120 hs</option>
+                            <option value="200">200 hs</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                    <div class="input-group">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Apellido</label>
+                        <input type="text" id="apellido" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Puesto</label>
+                        <select id="puesto" required>
+                            <option value="picking">Picking</option>
+                            <option value="mostrador">Mostrador</option>
+                            <option value="logística">Logística</option>
+                            <option value="gestión">Gestión</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr style="margin: 20px 0;">
+                <h4>Esquemas Rotativos (Horarios por Día)</h4>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px;">
+                    <div class="schedule-column">
+                        <h5>Semana A</h5>
+                        <div class="day-input"><span>L:</span><input type="text" id="semA-lun" placeholder="06-14"></div>
+                        <div class="day-input"><span>M:</span><input type="text" id="semA-mar" placeholder="07-15"></div>
+                        <div class="day-input"><span>M:</span><input type="text" id="semA-mie" placeholder="06-14"></div>
+                        <div class="day-input"><span>J:</span><input type="text" id="semA-jue" placeholder="06-14"></div>
+                        <div class="day-input"><span>V:</span><input type="text" id="semA-vie" placeholder="06-14"></div>
+                        <div class="day-input"><span>S:</span><input type="text" id="semA-sab" placeholder="12-20"></div>
+                        <div class="day-input"><span>D:</span><input type="text" id="semA-dom" value="FRANCO"></div>
+                    </div>
+                    <div class="schedule-column">
+                        <h5>Semana B</h5>
+                        <div class="day-input"><span>L:</span><input type="text" id="semB-lun" placeholder="06-15"></div>
+                        <div class="day-input"><span>M:</span><input type="text" id="semB-mar" placeholder="07-16"></div>
+                        <div class="day-input"><span>M:</span><input type="text" id="semB-mie" placeholder="06-15"></div>
+                        <div class="day-input"><span>J:</span><input type="text" id="semB-jue" placeholder="06-15"></div>
+                        <div class="day-input"><span>V:</span><input type="text" id="semB-vie" placeholder="06-15"></div>
+                        <div class="day-input"><span>S:</span><input type="text" id="semB-sab" value="FRANCO"></div>
+                        <div class="day-input"><span>D:</span><input type="text" id="semB-dom" value="FRANCO"></div>
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 25px; display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" id="close-modal" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Colaborador</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/colaboradores.js"></script>
+</body>
+</html>

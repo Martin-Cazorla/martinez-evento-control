@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Horas Extras - Martinez Logistics</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">MARTINEZ <span>LOGISTICS</span></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Dashboard</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="colaboradores.html">Colaboradores</a></li>
+                <li><a href="extras.html">Horas Extras</a></li>
+                <li><a href="eventuales.html">Eventuales</a></li>
+                <li><a href="historial.html">Historial</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="section-header">
+            <h2>Carga Semanal de Horas Extras</h2>
+            <div class="controls-wrapper" style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px;">
+                <div class="input-group">
+                    <label>Semana del (Lunes):</label>
+                    <input type="date" id="start-date-extras" class="input-event">
+                </div>
+                <div class="input-group">
+                    <label>Sector:</label>
+                    <select id="filter-sector-extras" class="input-event">
+                        <option value="todos">Todos los Sectores</option>
+                        <option value="picking">Picking</option>
+                        <option value="mostrador">Mostrador</option>
+                        <option value="logística">Logística</option>
+                        <option value="gestión">Gestión</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div class="table-responsive" style="margin-top: 20px;">
+            <table class="extras-table">
+                <thead>
+                    <tr id="header-days">
+                        </tr>
+                </thead>
+                <tbody id="extras-body">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div class="actions" style="margin-top: 20px;">
+            <button id="save-extras" class="btn-primary">Sincronizar Semana</button>
+        </div>
+    </main>
+
+    <script type="module" src="../js/extras.js"></script>
+</body>
+</html>

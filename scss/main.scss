@@ -1,0 +1,20 @@
+// 1. Configuración (Variables) - Se carga primero por si necesitas usar algo aquí
+@use 'variables';
+
+// 2. Base (Reset)
+@use 'reset';
+
+// 3. Layout (Estructura fija)
+@use 'layout';
+
+// 4. Componentes (A futuro)
+// @use 'components';
+
+// 5. Páginas específicas (A futuro)
+@use 'pages/pedidos';
+@use 'pages/colaboradores';
+@use 'pages/dashboard';
+@use 'pages/eventuales';
+@use 'pages/extras';
+
+// @use 'pages/dashboard';

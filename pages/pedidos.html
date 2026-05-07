@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Pedidos - Martinez Logistics</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">MARTINEZ <span>LOGISTICS</span></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">Dashboard</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="colaboradores.html">Colaboradores</a></li>
+                <li><a href="extras.html">Horas Extras</a></li>
+                <li><a href="eventuales.html">Eventuales</a></li>
+                <li><a href="historial.html">Historial</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="section-header">
+            <h2>Comparativo de Pedidos</h2>
+            <div class="event-controller">
+                <div class="input-group">
+                    <label for="event-name">Nombre del Evento:</label>
+                    <input type="text" id="event-name" placeholder="Ej: Hot Sale 2026" class="input-event">
+                </div>
+                <div class="input-group">
+                    <label for="start-date">Fecha de Inicio (Lunes):</label>
+                    <input type="date" id="start-date" class="input-event">
+                </div>
+                <button id="generate-week" class="btn-secondary">Generar Semana</button>
+            </div>
+        </section>
+
+        <div class="table-responsive">
+            <table class="orders-table">
+                <thead>
+                    <tr id="table-days-header">
+                        <th>Tienda / Sector</th>
+                        <th>Tipo</th>
+                    </tr>
+                    <tr id="table-dates-header">
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+            </table>
+        </div>
+        
+        <div class="actions">
+            <button id="save-orders" class="btn-primary">Guardar en Firebase</button>
+        </div>
+
+        <section id="detalle-extras-container" style="display: none; margin-top: 40px; padding-top: 20px; border-top: 2px solid #eee;">
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Desglose de Horas Extras por Sector</h3>
+            <div class="table-responsive">
+                <table class="orders-table">
+                    <thead>
+                        <tr id="header-extras-detalle">
+                            </tr>
+                    </thead>
+                    <tbody id="body-extras-detalle">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/pedidos.js"></script>
+</body>
+</html>

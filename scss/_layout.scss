@@ -1,0 +1,37 @@
+@use 'variables' as vars;
+
+// Estilos del Layout (Header & Nav)
+.main-header {
+    background-color: vars.$color-primary;
+    color: vars.$color-white;
+    padding: 1rem vars.$padding-base;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: vars.$shadow;
+
+    .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+        span { color: vars.$color-accent; }
+    }
+}
+
+.main-nav {
+    ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+
+        a {
+            color: vars.$color-white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+
+            &:hover {
+                color: vars.$color-accent;
+            }
+        }
+    }
+}
